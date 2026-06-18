@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Adoption & Readiness Survey 2026</title>
+<style>
+/* Helvetica font stack */
+</style>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#F7F8FC;
+  --white:#FFFFFF;
+  --navy:#0F1F3D;
+  --navy2:#1A2F52;
+  --indigo:#3B4FD8;
+  --indigo-light:#5668E8;
+  --indigo-bg:#EEF0FD;
+  --teal:#0BA3A3;
+  --teal-bg:#E6F7F7;
+  --ink:#0F1F3D;
+  --ink-mid:#4A5568;
+  --ink-light:#8A96A8;
+  --border:rgba(15,31,61,0.10);
+  --border-strong:rgba(15,31,61,0.18);
+  --radius:10px;
+  --radius-lg:18px;
+  --red:#C0392B;
+  --red-bg:#FDF0EE;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Helvetica Neue','Helvetica',Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.6;}
+
+/* ── TOP BAR ── */
+.topbar{background:var(--navy);padding:0 24px;position:sticky;top:0;z-index:100;}
+.topbar-inner{max-width:760px;margin:0 auto;height:56px;display:flex;align-items:center;justify-content:space-between;}
+.survey-brand{font-family:'Helvetica Neue','Helvetica',Arial,sans-serif;font-weight:700;font-size:15px;color:var(--white);letter-spacing:0.02em;}
+.survey-brand span{color:var(--teal);}
+.page-counter{font-size:12px;color:rgba(255,255,255,0.45);letter-spacing:0.05em;}
+
+/* ── PROGRESS ── */
+.progress-bar-wrap{background:var(--navy2);height:3px;}
+.progress-bar-fill{height:3px;background:linear-gradient(90deg,var(--indigo),var(--teal));transition:width 0.5s ease;}
+
+/* ── SHELL ── */
+.shell{max-width:760px;margin:0 auto;padding:0 24px 80px;}
+
+/* ── SCREENS ── */
+.screen{display:none;animation:fadeUp 0.35s ease both;}
+.screen.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── INTRO HERO ── */
+.intro-wrap{padding:48px 0 0;}
+.intro-badge{display:inline-flex;align-items:center;gap:8px;background:var(--indigo-bg);border:1px solid rgba(59,79,216,0.20);border-radius:24px;padding:6px 16px;font-size:12px;font-weight:600;color:var(--indigo);letter-spacing:0.04em;text-transform:uppercase;margin-bottom:24px;}
+.intro-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--indigo);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+.intro-h1{font-family:'Helvetica Neue','Helvetica',Arial,sans-serif;font-size:clamp(30px,5vw,46px);font-weight:800;line-height:1.1;letter-spacing:-0.5px;color:var(--navy);margin-bottom:16px;}
+.intro-h1 em{font-style:italic;font-weight:600;color:var(--indigo);}
+.intro-sub{font-size:16px;color:var(--ink-mid);max-width:520px;line-height:1.75;margin-bottom:32px;}
+.intro-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:36px;}
+.intro-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;text-align:center;}
+.intro-card-icon{font-size:26px;margin-bottom:8px;}
+.intro-card-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px;}
+.intro-card-sub{font-size:12px;color:var(--ink-light);line-height:1.5;}
+.privacy-banner{background:var(--teal-bg);border:1px solid rgba(11,163,163,0.20);border-radius:var(--radius);padding:14px 18px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-mid);margin-bottom:36px;}
+.privacy-banner span{font-size:18px;}
+
+/* ── PAGE HEADER ── */
+.page-header{padding:36px 0 8px;}
+.page-eyebrow{font-size:11px;font-weight:600;color:var(--indigo);letter-spacing:0.10em;text-transform:uppercase;margin-bottom:10px;}
+.page-title{font-family:'Helvetica Neue','Helvetica',Arial,sans-serif;font-size:24px;font-weight:700;color:var(--navy);margin-bottom:6px;letter-spacing:-0.2px;}
+.page-desc{font-size:14px;color:var(--ink-mid);line-height:1.65;max-width:540px;}
+
+/* ── QUESTION BLOCKS ── */
+.q-block{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin-bottom:14px;transition:border-color 0.2s;}
+.q-block:focus-within{border-color:var(--indigo);}
+.q-label{font-size:11px;font-weight:600;color:var(--indigo);letter-spacing:0.07em;text-transform:uppercase;margin-bottom:8px;}
+.q-text{font-size:15px;font-weight:500;color:var(--ink);line-height:1.55;margin-bottom:16px;}
+.q-required{color:var(--red);margin-left:2px;}
+.q-error{font-size:12px;color:var(--red);margin-top:8px;display:none;}
+.q-block.has-error{border-color:var(--red);background:var(--red-bg);}
+.q-block.has-error .q-error{display:block;}
+
+/* ── TEXT INPUT ── */
+.q-input{width:100%;background:var(--bg);border:1px solid var(--border-strong);border-radius:var(--radius);padding:12px 16px;font-size:14px;font-family:'Helvetica Neue','Helvetica',Arial,sans-serif;color:var(--ink);outline:none;transition:border-color 0.15s;}
+.q-input:focus{border-color:var(--indigo);background:var(--white);}
+.q-input::placeholder{color:var(--ink-light);}
+textarea.q-input{resize:vertical;min-height:100px;}
+
+/* ── RADIO OPTIONS ── */
+.radio-group{display:flex;flex-direction:column;gap:8px;}
+.radio-opt{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--border-strong);border-radius:var(--radius);padding:12px 16px;cursor:pointer;transition:border-color 0.15s,background 0.15s;user-select:none;}
+.radio-opt:hover{border-color:var(--indigo);background:var(--indigo-bg);}
+.radio-opt.selected{border-color:var(--indigo);background:var(--indigo-bg);}
+.radio-dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--border-strong);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:border-color 0.15s;}
+.radio-opt.selected .radio-dot{border-color:var(--indigo);}
+.radio-dot-inner{width:8px;height:8px;border-radius:50%;background:var(--indigo);display:none;}
+.radio-opt.selected .radio-dot-inner{display:block;}
+.radio-label{font-size:14px;color:var(--ink);flex:1;}
+.specify-input{margin-top:8px;display:none;}
+.specify-input.visible{display:block;}
+
+/* ── SCALE 1-5 ── */
+.scale-wrap{display:flex;flex-direction:column;gap:8px;}
+.scale-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
+.scale-opt{border:1px solid var(--border-strong);border-radius:var(--radius);padding:14px 8px;text-align:center;cursor:pointer;transition:all 0.15s;background:var(--bg);user-select:none;}
+.scale-opt:hover{border-color:var(--indigo);background:var(--indigo-bg);}
+.scale-opt.selected{border-color:var(--indigo);background:var(--indigo);color:var(--white);}
+.scale-num{font-family:'Helvetica Neue','Helvetica',Arial,sans-serif;font-size:20px;font-weight:700;display:block;line-height:1;}
+.scale-lbl{font-size:10px;color:var(--ink-light);margin-top:4px;display:block;line-height:1.3;}
+.scale-opt.selected .scale-lbl{color:rgba(255,255,255,0.70);}
+.scale-legend{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-light);padding:0 2px;}
+
+/* ── CHECKBOX ── */
+.checkbox-group{display:flex;flex-direction:column;gap:8px;}
+.check-opt{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--border-strong);border-radius:var(--radius);padding:12px 16px;cursor:pointer;transition:border-color 0.15s,background 0.15s;user-select:none;}
+.check-opt:hover{border-color:var(--indigo);background:var(--indigo-bg);}
+.check-opt.selected{border-color:var(--indigo);background:var(--indigo-bg);}
+.check-box{width:18px;height:18px;border-radius:5px;border:2px solid var(--border-strong);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.15s;}
+.check-opt.selected .check-box{border-color:var(--indigo);background:var(--indigo);}
+.check-mark{color:white;font-size:11px;display:none;}
+.check-opt.selected .check-mark{display:block;}
+.check-label{font-size:14px;color:var(--ink);flex:1;}
+.check-hint{font-size:12px;color:var(--ink-light);margin-bottom:10px;}
+
+/* ── NAV ── */
+.nav-row{display:flex;align-items:center;justify-content:space-between;margin-top:28px;gap:12px;}
+.btn-next{display:inline-flex;align-items:center;gap:8px;background:var(--indigo);color:var(--white);border:none;border-radius:var(--radius);padding:14px 28px;font-size:15px;font-weight:600;cursor:pointer;transition:background 0.18s,transform 0.1s;font-family:'Helvetica Neue','Helvetica',Arial,sans-serif;}
+.btn-next:hover{background:var(--indigo-light);}
+.btn-next:active{transform:scale(0.98);}
+.btn-back{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--ink-mid);border:1px solid var(--border-strong);border-radius:var(--radius);padding:12px 22px;font-size:14px;font-weight:500;cursor:pointer;transition:all 0.15s;font-family:'Helvetica Neue','Helvetica',Arial,sans-serif;}
+.btn-back:hover{border-color:var(--indigo);color:var(--indigo);}
+.btn-submit{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--indigo),var(--teal));color:var(--white);border:none;border-radius:var(--radius);padding:14px 32px;font-size:15px;font-weight:600;cursor:pointer;transition:opacity 0.18s,transform 0.1s;font-family:'Helvetica Neue','Helvetica',Arial,sans-serif;}
+.btn-submit:hover{opacity:0.92;}
+.btn-submit:active{transform:scale(0.98);}
+
+/* ── THANK YOU ── */
+.ty-wrap{padding:64px 0;text-align:center;}
+.ty-checkmark{width:80px;height:80px;background:linear-gradient(135deg,var(--indigo),var(--teal));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 28px;font-size:36px;animation:popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275) both;}
+@keyframes popIn{from{transform:scale(0);opacity:0;}to{transform:scale(1);opacity:1;}}
+.ty-h1{font-family:'Helvetica Neue','Helvetica',Arial,sans-serif;font-size:36px;font-weight:800;color:var(--navy);letter-spacing:-0.5px;margin-bottom:12px;}
+.ty-sub{font-size:16px;color:var(--ink-mid);max-width:480px;margin:0 auto 36px;line-height:1.75;}
+.ty-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px 32px;max-width:500px;margin:0 auto 24px;text-align:left;}
+.ty-card-title{font-size:12px;font-weight:600;color:var(--indigo);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px;}
+.ty-card-body{font-size:14px;color:var(--ink-mid);line-height:1.7;}
+.ty-email-wrap{max-width:500px;margin:0 auto;}
+.ty-email-label{font-size:13px;font-weight:600;color:var(--ink-mid);margin-bottom:8px;display:block;text-align:left;}
+.ty-email-row{display:flex;gap:10px;}
+.ty-email-input{flex:1;background:var(--white);border:1px solid var(--border-strong);border-radius:var(--radius);padding:12px 16px;font-size:14px;font-family:'Helvetica Neue','Helvetica',Arial,sans-serif;color:var(--ink);outline:none;transition:border-color 0.15s;}
+.ty-email-input:focus{border-color:var(--indigo);}
+.ty-email-input::placeholder{color:var(--ink-light);}
+.btn-report{display:inline-flex;align-items:center;gap:8px;background:var(--indigo);color:var(--white);border:none;border-radius:var(--radius);padding:12px 20px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Helvetica Neue','Helvetica',Arial,sans-serif;white-space:nowrap;}
+.btn-report:hover{background:var(--indigo-light);}
+.ty-note{font-size:12px;color:var(--ink-light);margin-top:10px;text-align:center;}
+.ty-confirm{font-size:13px;color:var(--teal);font-weight:500;margin-top:10px;text-align:center;display:none;}
+
+/* ── FOOTER ── */
+.survey-footer{background:var(--navy);padding:16px 24px;text-align:center;margin-top:60px;}
+.survey-footer p{font-size:12px;color:rgba(255,255,255,0.30);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:540px){
+  .intro-cards{grid-template-columns:1fr;}
+  .scale-row{grid-template-columns:repeat(5,1fr);}
+  .scale-opt .scale-lbl{display:none;}
+  .nav-row{flex-direction:column-reverse;align-items:stretch;}
+  .btn-next,.btn-back,.btn-submit{width:100%;justify-content:center;}
+  .ty-email-row{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="survey-brand">AI Adoption<span> & Readiness</span> Survey 2026</div>
+    <div class="page-counter" id="page-counter">Introduction</div>
+  </div>
+</nav>
+<div class="progress-bar-wrap">
+  <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+</div>
+
+<div class="shell">
+
+<!-- ══════════════════ PAGE 1: INTRO ══════════════════ -->
+<div class="screen active" id="screen-1">
+  <div class="intro-wrap">
+    <div class="intro-badge"><span class="intro-badge-dot"></span>Industry Research · 2026</div>
+    <h1 class="intro-h1">AI Adoption &<br><em>Readiness Survey</em></h1>
+    <p class="intro-sub">Exploring how businesses are preparing for an AI-driven future. Your insights will contribute to industry research and help benchmark AI readiness across organizations worldwide.</p>
+
+    <div class="intro-cards">
+      <div class="intro-card">
+        <div class="intro-card-icon">⏱️</div>
+        <div class="intro-card-title">3–5 Minutes</div>
+        <div class="intro-card-sub">Quick and focused. Completion time is short.</div>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-icon">🔒</div>
+        <div class="intro-card-title">Confidential</div>
+        <div class="intro-card-sub">All responses reported in aggregate form only.</div>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-icon">📊</div>
+        <div class="intro-card-title">17 Questions</div>
+        <div class="intro-card-sub">Across 4 key dimensions of AI readiness.</div>
+      </div>
+    </div>
+
+    <div class="privacy-banner">
+      <span>🛡️</span>
+      <span>Your data is kept strictly confidential and will only be used for aggregate research reporting. We do not share individual responses.</span>
+    </div>
+
+    <div class="page-header" style="padding-top:0;">
+      <div class="page-eyebrow">Page 1 of 5 · Organization Profile</div>
+      <div class="page-title">Tell us about yourself</div>
+      <p class="page-desc">Help us understand the business and leadership perspective behind your AI adoption journey.</p>
+    </div>
+
+    <div class="q-block" id="qb-name">
+      <div class="q-label">Your Name</div>
+      <div class="q-text">Full name <span class="q-required">*</span></div>
+      <input type="text" class="q-input" id="q-name" placeholder="e.g. Alex Johnson" />
+      <div class="q-error">Please enter your name.</div>
+    </div>
+
+    <div class="q-block" id="qb-email">
+      <div class="q-label">Work Email</div>
+      <div class="q-text">Email address <span class="q-required">*</span></div>
+      <input type="email" class="q-input" id="q-email" placeholder="alex@company.com" />
+      <div class="q-error">Please enter a valid email address.</div>
+    </div>
+
+    <div class="q-block" id="qb-org">
+      <div class="q-label">Organization</div>
+      <div class="q-text">Organization name <span class="q-required">*</span></div>
+      <input type="text" class="q-input" id="q-org" placeholder="e.g. Acme Corporation" />
+      <div class="q-error">Please enter your organization name.</div>
+    </div>
+
+    <div class="q-block" id="qb-role">
+      <div class="q-label">Question 1</div>
+      <div class="q-text">What is your job title / role in the organization? <span class="q-required">*</span></div>
+      <div class="radio-group" id="rg-role">
+        <div class="radio-opt" onclick="selectRadio('role','c-suite')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">C-suite executive (CEO, CTO, CIO, CFO)</span></div>
+        <div class="radio-opt" onclick="selectRadio('role','vp-director')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">VP or Director</span></div>
+        <div class="radio-opt" onclick="selectRadio('role','manager')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Manager</span></div>
+        <div class="radio-opt" onclick="selectRadio('role','individual')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Individual contributor</span></div>
+        <div class="radio-opt" onclick="selectRadio('role','other-role')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Other</span></div>
+      </div>
+      <div class="specify-input" id="specify-role">
+        <input type="text" class="q-input" id="q-role-other" placeholder="Please specify your role" style="margin-top:8px;"/>
+      </div>
+      <div class="q-error">Please select your role.</div>
+    </div>
+
+    <div class="q-block" id="qb-size">
+      <div class="q-label">Question 2 (of page)</div>
+      <div class="q-text">How many employees does your organization have? <span class="q-required">*</span></div>
+      <div class="radio-group" id="rg-size">
+        <div class="radio-opt" onclick="selectRadio('size','1-49')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">1–49</span></div>
+        <div class="radio-opt" onclick="selectRadio('size','50-199')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">50–199</span></div>
+        <div class="radio-opt" onclick="selectRadio('size','200-999')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">200–999</span></div>
+        <div class="radio-opt" onclick="selectRadio('size','1000-4999')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">1,000–4,999</span></div>
+        <div class="radio-opt" onclick="selectRadio('size','5000+')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">5,000 or more</span></div>
+      </div>
+      <div class="q-error">Please select your organization size.</div>
+    </div>
+
+    <div class="nav-row">
+      <span></span>
+      <button class="btn-next" onclick="goNext(1)">Next: AI Adoption Journey →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ PAGE 2: AI ADOPTION JOURNEY ══════════════════ -->
+<div class="screen" id="screen-2">
+  <div class="page-header">
+    <div class="page-eyebrow">Page 2 of 5 · AI Adoption Journey</div>
+    <div class="page-title">Your AI Adoption Journey</div>
+    <p class="page-desc">Tell us about your organization's current AI adoption stage, level of familiarity with AI, and the business priorities influencing your journey.</p>
+  </div>
+
+  <div class="q-block" id="qb-q1">
+    <div class="q-label">Question 1</div>
+    <div class="q-text">What best describes your organization's current stage of AI adoption? <span class="q-required">*</span></div>
+    <div class="radio-group" id="rg-q1">
+      <div class="radio-opt" onclick="selectRadio('q1','not-considering')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Not considering</span></div>
+      <div class="radio-opt" onclick="selectRadio('q1','exploring')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Exploring</span></div>
+      <div class="radio-opt" onclick="selectRadio('q1','evaluating')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Evaluating</span></div>
+      <div class="radio-opt" onclick="selectRadio('q1','implemented')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Implemented</span></div>
+      <div class="radio-opt" onclick="selectRadio('q1','not-sure')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Not sure</span></div>
+    </div>
+    <div class="q-error">Please select an option.</div>
+  </div>
+
+  <div class="q-block" id="qb-q2">
+    <div class="q-label">Question 2 · Scale</div>
+    <div class="q-text">How familiar is your organization with AI adoption? <span class="q-required">*</span></div>
+    <div class="scale-wrap">
+      <div class="scale-row" id="scale-q2">
+        <div class="scale-opt" onclick="selectScale('q2',1)"><span class="scale-num">1</span><span class="scale-lbl">Not familiar</span></div>
+        <div class="scale-opt" onclick="selectScale('q2',2)"><span class="scale-num">2</span><span class="scale-lbl">Slightly</span></div>
+        <div class="scale-opt" onclick="selectScale('q2',3)"><span class="scale-num">3</span><span class="scale-lbl">Moderately</span></div>
+        <div class="scale-opt" onclick="selectScale('q2',4)"><span class="scale-num">4</span><span class="scale-lbl">Very</span></div>
+        <div class="scale-opt" onclick="selectScale('q2',5)"><span class="scale-num">5</span><span class="scale-lbl">Expert</span></div>
+      </div>
+      <div class="scale-legend"><span>Not familiar at all</span><span>Fully expert</span></div>
+    </div>
+    <div class="q-error">Please select a rating.</div>
+  </div>
+
+  <div class="q-block" id="qb-q3">
+    <div class="q-label">Question 3</div>
+    <div class="q-text">How long has your organization been actively experimenting with or using AI? <span class="q-required">*</span></div>
+    <div class="radio-group" id="rg-q3">
+      <div class="radio-opt" onclick="selectRadio('q3','not-started')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Not started yet</span></div>
+      <div class="radio-opt" onclick="selectRadio('q3','less-6m')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Less than 6 months</span></div>
+      <div class="radio-opt" onclick="selectRadio('q3','6-12m')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">6–12 months</span></div>
+      <div class="radio-opt" onclick="selectRadio('q3','1-3y')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">1–3 years</span></div>
+      <div class="radio-opt" onclick="selectRadio('q3','3y+')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">More than 3 years</span></div>
+    </div>
+    <div class="q-error">Please select an option.</div>
+  </div>
+
+  <div class="q-block" id="qb-q4">
+    <div class="q-label">Question 4</div>
+    <div class="q-text">What is / will be the primary reason for deploying AI in your business? <span class="q-required">*</span></div>
+    <div class="radio-group" id="rg-q4">
+      <div class="radio-opt" onclick="selectRadio('q4','automate')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Automate manual tasks</span></div>
+      <div class="radio-opt" onclick="selectRadio('q4','decision')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Improve decision making</span></div>
+      <div class="radio-opt" onclick="selectRadio('q4','personalize')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Personalize customer experiences</span></div>
+      <div class="radio-opt" onclick="selectRadio('q4','productivity')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Enhance employee productivity</span></div>
+      <div class="radio-opt" onclick="selectRadio('q4','other-q4')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Others</span></div>
+    </div>
+    <div class="specify-input" id="specify-q4">
+      <input type="text" class="q-input" id="q4-other" placeholder="Please specify" style="margin-top:8px;"/>
+    </div>
+    <div class="q-error">Please select an option.</div>
+  </div>
+
+  <div class="q-block" id="qb-q5">
+    <div class="q-label">Question 5</div>
+    <div class="q-text">Which business function will be your priority for deploying AI? <span class="q-required">*</span></div>
+    <div class="radio-group" id="rg-q5">
+      <div class="radio-opt" onclick="selectRadio('q5','cx')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Customer service / support</span></div>
+      <div class="radio-opt" onclick="selectRadio('q5','sales')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Sales & Marketing</span></div>
+      <div class="radio-opt" onclick="selectRadio('q5','finance')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Finance / Accounting</span></div>
+      <div class="radio-opt" onclick="selectRadio('q5','data')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Data Analytics & BI</span></div>
+      <div class="radio-opt" onclick="selectRadio('q5','it')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">IT Operations</span></div>
+      <div class="radio-opt" onclick="selectRadio('q5','hr')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">HR Operations</span></div>
+      <div class="radio-opt" onclick="selectRadio('q5','cyber')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Cybersecurity & Risk Management</span></div>
+      <div class="radio-opt" onclick="selectRadio('q5','other-q5')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Other</span></div>
+    </div>
+    <div class="specify-input" id="specify-q5">
+      <input type="text" class="q-input" id="q5-other" placeholder="Please specify the business function" style="margin-top:8px;"/>
+    </div>
+    <div class="q-error">Please select an option.</div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn-back" onclick="goBack(2)">← Back</button>
+    <button class="btn-next" onclick="goNext(2)">Next: Strategy & Investment →</button>
+  </div>
+</div>
+
+<!-- ══════════════════ PAGE 3: STRATEGY & INVESTMENT ══════════════════ -->
+<div class="screen" id="screen-3">
+  <div class="page-header">
+    <div class="page-eyebrow">Page 3 of 5 · Strategy & Investment</div>
+    <div class="page-title">Strategy & Investment</div>
+    <p class="page-desc">Share how AI aligns with your business strategy, investment priorities, expected outcomes, and the factors influencing adoption decisions.</p>
+  </div>
+
+  <div class="q-block" id="qb-q6">
+    <div class="q-label">Question 6</div>
+    <div class="q-text">How important is AI to your organization's future business strategy? <span class="q-required">*</span></div>
+    <div class="radio-group" id="rg-q6">
+      <div class="radio-opt" onclick="selectRadio('q6','very-low')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Very Low</span></div>
+      <div class="radio-opt" onclick="selectRadio('q6','low')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Low</span></div>
+      <div class="radio-opt" onclick="selectRadio('q6','moderate')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Moderate</span></div>
+      <div class="radio-opt" onclick="selectRadio('q6','high')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">High</span></div>
+      <div class="radio-opt" onclick="selectRadio('q6','critical')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Critical</span></div>
+    </div>
+    <div class="q-error">Please select an option.</div>
+  </div>
+
+  <div class="q-block" id="qb-q7">
+    <div class="q-label">Question 7</div>
+    <div class="q-text">What level of investment is your organization likely to make in AI over the next 12 months? <span class="q-required">*</span></div>
+    <div class="radio-group" id="rg-q7">
+      <div class="radio-opt" onclick="selectRadio('q7','none')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">None</span></div>
+      <div class="radio-opt" onclick="selectRadio('q7','limited')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Limited</span></div>
+      <div class="radio-opt" onclick="selectRadio('q7','moderate')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Moderate</span></div>
+      <div class="radio-opt" onclick="selectRadio('q7','significant')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Significant</span></div>
+      <div class="radio-opt" onclick="selectRadio('q7','not-sure')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Not Sure</span></div>
+    </div>
+    <div class="q-error">Please select an option.</div>
+  </div>
+
+  <div class="q-block" id="qb-q8">
+    <div class="q-label">Question 8 · Multiple Select</div>
+    <div class="q-text">What outcome would most justify AI investment? <span class="q-required">*</span></div>
+    <div class="check-hint">Select all that apply</div>
+    <div class="checkbox-group" id="cg-q8">
+      <div class="check-opt" onclick="toggleCheck('q8','productivity')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Increased Productivity</span></div>
+      <div class="check-opt" onclick="toggleCheck('q8','costs')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Reduced Costs</span></div>
+      <div class="check-opt" onclick="toggleCheck('q8','decisions')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Faster Decision-Making</span></div>
+      <div class="check-opt" onclick="toggleCheck('q8','cx')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Improved Customer Experience</span></div>
+      <div class="check-opt" onclick="toggleCheck('q8','revenue')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Revenue Growth</span></div>
+      <div class="check-opt" onclick="toggleCheck('q8','errors')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Reduced Errors & Risk</span></div>
+      <div class="check-opt" onclick="toggleCheck('q8','scaling')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Faster Business Scaling</span></div>
+      <div class="check-opt" onclick="toggleCheck('q8','other-q8')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Other</span></div>
+    </div>
+    <div class="specify-input" id="specify-q8">
+      <input type="text" class="q-input" id="q8-other" placeholder="Please specify" style="margin-top:8px;"/>
+    </div>
+    <div class="q-error">Please select at least one option.</div>
+  </div>
+
+  <div class="q-block" id="qb-q9">
+    <div class="q-label">Question 9 · Multiple Select</div>
+    <div class="q-text">What are the top barriers preventing AI adoption in your organization? <span class="q-required">*</span></div>
+    <div class="check-hint">Select up to 3</div>
+    <div class="checkbox-group" id="cg-q9">
+      <div class="check-opt" onclick="toggleCheck('q9','security',3)"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Data Security & Privacy</span></div>
+      <div class="check-opt" onclick="toggleCheck('q9','costs',3)"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">High Costs</span></div>
+      <div class="check-opt" onclick="toggleCheck('q9','expertise',3)"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Lack of AI Expertise</span></div>
+      <div class="check-opt" onclick="toggleCheck('q9','integration',3)"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Integration Challenges</span></div>
+      <div class="check-opt" onclick="toggleCheck('q9','roi',3)"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Unclear ROI</span></div>
+      <div class="check-opt" onclick="toggleCheck('q9','data-quality',3)"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Poor Data Quality</span></div>
+      <div class="check-opt" onclick="toggleCheck('q9','compliance',3)"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Compliance Requirements</span></div>
+      <div class="check-opt" onclick="toggleCheck('q9','resistance',3)"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Resistance to Change</span></div>
+      <div class="check-opt" onclick="toggleCheck('q9','exec-support',3)"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Limited Executive Support</span></div>
+      <div class="check-opt" onclick="toggleCheck('q9','other-q9',3)"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Other</span></div>
+    </div>
+    <div class="specify-input" id="specify-q9">
+      <input type="text" class="q-input" id="q9-other" placeholder="Please specify" style="margin-top:8px;"/>
+    </div>
+    <div class="q-error">Please select at least one option.</div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn-back" onclick="goBack(3)">← Back</button>
+    <button class="btn-next" onclick="goNext(3)">Next: Leadership & Execution →</button>
+  </div>
+</div>
+
+<!-- ══════════════════ PAGE 4: LEADERSHIP & EXECUTION ══════════════════ -->
+<div class="screen" id="screen-4">
+  <div class="page-header">
+    <div class="page-eyebrow">Page 4 of 5 · Leadership & Execution</div>
+    <div class="page-title">Leadership & Execution</div>
+    <p class="page-desc">Help us understand how organizations approach AI ownership, implementation, and long-term adoption planning.</p>
+  </div>
+
+  <div class="q-block" id="qb-q10">
+    <div class="q-label">Question 10 · Multiple Select</div>
+    <div class="q-text">Who is primarily responsible for AI initiatives within your organization? <span class="q-required">*</span></div>
+    <div class="check-hint">Select all that apply</div>
+    <div class="checkbox-group" id="cg-q10">
+      <div class="check-opt" onclick="toggleCheck('q10','exec')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Executive Leadership</span></div>
+      <div class="check-opt" onclick="toggleCheck('q10','it')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">IT / Technology Team</span></div>
+      <div class="check-opt" onclick="toggleCheck('q10','data')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Data & Analytics Team</span></div>
+      <div class="check-opt" onclick="toggleCheck('q10','business')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Business Unit Leaders</span></div>
+      <div class="check-opt" onclick="toggleCheck('q10','cross')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Cross-Functional Team</span></div>
+      <div class="check-opt" onclick="toggleCheck('q10','no-owner')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">No Defined Owner</span></div>
+      <div class="check-opt" onclick="toggleCheck('q10','not-sure')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Not Sure</span></div>
+    </div>
+    <div class="q-error">Please select at least one option.</div>
+  </div>
+
+  <div class="q-block" id="qb-q11">
+    <div class="q-label">Question 11</div>
+    <div class="q-text">Which AI adoption approach best matches your organization? <span class="q-required">*</span></div>
+    <div class="radio-group" id="rg-q11">
+      <div class="radio-opt" onclick="selectRadio('q11','build')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Build AI internally</span></div>
+      <div class="radio-opt" onclick="selectRadio('q11','partner')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Partner with an AI vendor</span></div>
+      <div class="radio-opt" onclick="selectRadio('q11','off-shelf')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Use off-the-shelf AI tools</span></div>
+      <div class="radio-opt" onclick="selectRadio('q11','hybrid')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Hybrid approach</span></div>
+      <div class="radio-opt" onclick="selectRadio('q11','not-yet')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Not yet determined</span></div>
+    </div>
+    <div class="q-error">Please select an option.</div>
+  </div>
+
+  <div class="q-block" id="qb-q12">
+    <div class="q-label">Question 12</div>
+    <div class="q-text">How do you think AI could affect employee productivity? <span class="q-required">*</span></div>
+    <div class="radio-group" id="rg-q12">
+      <div class="radio-opt" onclick="selectRadio('q12','no-effect')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">No effect</span></div>
+      <div class="radio-opt" onclick="selectRadio('q12','slight')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Slight increase</span></div>
+      <div class="radio-opt" onclick="selectRadio('q12','moderate')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Moderate increase</span></div>
+      <div class="radio-opt" onclick="selectRadio('q12','significant')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Significant increase</span></div>
+      <div class="radio-opt" onclick="selectRadio('q12','not-sure')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Not sure</span></div>
+    </div>
+    <div class="q-error">Please select an option.</div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn-back" onclick="goBack(4)">← Back</button>
+    <button class="btn-next" onclick="goNext(4)">Next: Risk & Success Metrics →</button>
+  </div>
+</div>
+
+<!-- ══════════════════ PAGE 5: RISK & SUCCESS ══════════════════ -->
+<div class="screen" id="screen-5">
+  <div class="page-header">
+    <div class="page-eyebrow">Page 5 of 5 · Risk & Success Metrics</div>
+    <div class="page-title">Risk & Success Metrics</div>
+    <p class="page-desc">Share your perspectives on AI risks, trust, expected returns, and how success will be evaluated within your organization.</p>
+  </div>
+
+  <div class="q-block" id="qb-q13">
+    <div class="q-label">Question 13</div>
+    <div class="q-text">What is the biggest risk your organization associates with AI adoption? <span class="q-required">*</span></div>
+    <div class="radio-group" id="rg-q13">
+      <div class="radio-opt" onclick="selectRadio('q13','privacy')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Data Privacy & Security</span></div>
+      <div class="radio-opt" onclick="selectRadio('q13','inaccurate')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Inaccurate or Unreliable Outputs</span></div>
+      <div class="radio-opt" onclick="selectRadio('q13','regulatory')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Regulatory & Compliance Issues</span></div>
+      <div class="radio-opt" onclick="selectRadio('q13','costs')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">High Implementation Costs</span></div>
+      <div class="radio-opt" onclick="selectRadio('q13','workforce')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Workforce Disruption</span></div>
+      <div class="radio-opt" onclick="selectRadio('q13','vendor')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Vendor Dependence</span></div>
+      <div class="radio-opt" onclick="selectRadio('q13','expertise')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Lack of Internal Expertise</span></div>
+      <div class="radio-opt" onclick="selectRadio('q13','no-risk')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">No Significant Risk Identified</span></div>
+    </div>
+    <div class="q-error">Please select an option.</div>
+  </div>
+
+  <div class="q-block" id="qb-q14">
+    <div class="q-label">Question 14</div>
+    <div class="q-text">How much do you trust AI to support critical business decisions and processes? <span class="q-required">*</span></div>
+    <div class="radio-group" id="rg-q14">
+      <div class="radio-opt" onclick="selectRadio('q14','not-at-all')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Not at all</span></div>
+      <div class="radio-opt" onclick="selectRadio('q14','a-little')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">A little</span></div>
+      <div class="radio-opt" onclick="selectRadio('q14','moderately')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Moderately</span></div>
+      <div class="radio-opt" onclick="selectRadio('q14','highly')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Highly</span></div>
+      <div class="radio-opt" onclick="selectRadio('q14','completely')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Completely</span></div>
+    </div>
+    <div class="q-error">Please select an option.</div>
+  </div>
+
+  <div class="q-block" id="qb-q15">
+    <div class="q-label">Question 15</div>
+    <div class="q-text">Within what timeframe do you expect measurable ROI from AI investments? <span class="q-required">*</span></div>
+    <div class="radio-group" id="rg-q15">
+      <div class="radio-opt" onclick="selectRadio('q15','less-6m')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Less than 6 months</span></div>
+      <div class="radio-opt" onclick="selectRadio('q15','6-12m')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">6–12 months</span></div>
+      <div class="radio-opt" onclick="selectRadio('q15','1-2y')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">1–2 years</span></div>
+      <div class="radio-opt" onclick="selectRadio('q15','2y+')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">More than 2 years</span></div>
+      <div class="radio-opt" onclick="selectRadio('q15','not-sure')"><div class="radio-dot"><div class="radio-dot-inner"></div></div><span class="radio-label">Not sure</span></div>
+    </div>
+    <div class="q-error">Please select an option.</div>
+  </div>
+
+  <div class="q-block" id="qb-q16">
+    <div class="q-label">Question 16 · Multiple Select</div>
+    <div class="q-text">How will your organization primarily measure the success of AI initiatives? <span class="q-required">*</span></div>
+    <div class="check-hint">Select all that apply</div>
+    <div class="checkbox-group" id="cg-q16">
+      <div class="check-opt" onclick="toggleCheck('q16','cost')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Cost Reduction</span></div>
+      <div class="check-opt" onclick="toggleCheck('q16','productivity')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Productivity Gains</span></div>
+      <div class="check-opt" onclick="toggleCheck('q16','revenue')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Revenue Growth</span></div>
+      <div class="check-opt" onclick="toggleCheck('q16','customer')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Customer Satisfaction</span></div>
+      <div class="check-opt" onclick="toggleCheck('q16','decisions')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Decision-Making Quality</span></div>
+      <div class="check-opt" onclick="toggleCheck('q16','ops')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Operational Efficiency</span></div>
+      <div class="check-opt" onclick="toggleCheck('q16','risk')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Risk Reduction & Compliance</span></div>
+      <div class="check-opt" onclick="toggleCheck('q16','other-q16')"><div class="check-box"><span class="check-mark">✓</span></div><span class="check-label">Other</span></div>
+    </div>
+    <div class="specify-input" id="specify-q16">
+      <input type="text" class="q-input" id="q16-other" placeholder="Please specify" style="margin-top:8px;"/>
+    </div>
+    <div class="q-error">Please select at least one option.</div>
+  </div>
+
+  <div class="q-block" id="qb-q17">
+    <div class="q-label">Question 17 · Open Ended</div>
+    <div class="q-text">Is there anything else you'd like to share about your organization's AI strategy or challenges?<span class="q-required" style="margin-left:3px;">*</span></div>
+    <textarea class="q-input" id="q17" placeholder="Share your thoughts, challenges, or AI strategy insights here..." rows="5"></textarea>
+    <div class="q-error">Please share your thoughts before submitting.</div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn-back" onclick="goBack(5)">← Back</button>
+    <button class="btn-submit" onclick="submitSurvey()">Submit Survey ✦</button>
+  </div>
+</div>
+
+<!-- ══════════════════ THANK YOU PAGE ══════════════════ -->
+<div class="screen" id="screen-ty">
+  <div class="ty-wrap">
+    <div class="ty-checkmark">✓</div>
+    <h2 class="ty-h1">Thank You!</h2>
+    <p class="ty-sub">Your insights will help create valuable research on AI adoption trends, investment priorities, business impact, and future readiness across organizations worldwide. We truly appreciate your time and contribution.</p>
+
+    <div class="ty-card">
+      <div class="ty-card-title">What happens next</div>
+      <div class="ty-card-body">Your responses have been recorded and will be included in the <strong>AI Adoption & Readiness Report 2026</strong>. This report will benchmark AI readiness across industries and provide actionable insights for enterprise leaders.</div>
+    </div>
+
+    <div class="ty-email-wrap">
+      <span class="ty-email-label">Want to receive the survey findings? (Optional)</span>
+      <div class="ty-email-row">
+        <input type="email" class="ty-email-input" id="ty-email" placeholder="your@email.com" />
+        <button class="btn-report" onclick="submitReportEmail()">Send me the report</button>
+      </div>
+      <div class="ty-note">We'll email you the final AI Adoption & Readiness Report once research is completed.</div>
+      <div class="ty-confirm" id="ty-confirm">✓ You're on the list — we'll send the report to your email.</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /shell -->
+
+<footer class="survey-footer">
+  <p>© 2026 AI Adoption & Readiness Survey · All responses are confidential and reported in aggregate form only</p>
+</footer>
+
+<script>
+// ── STATE ──────────────────────────────────────────────────────
+var answers = {};
+var checkboxes = { q8:{}, q9:{}, q10:{}, q16:{} };
+var SHEET_URL = "https://script.google.com/macros/s/AKfycbyPDFjHLKkS1PR9LmcMdmxlAO6l07O2zT2Ssu8AfQF38_U6-nGpW17x70xteDWB8BEw/exec";
+
+// ── RADIO SELECT ───────────────────────────────────────────────
+function selectRadio(key, val) {
+  answers[key] = val;
+  var group = document.getElementById("rg-" + key);
+  if (!group) return;
+  group.querySelectorAll(".radio-opt").forEach(function(o) { o.classList.remove("selected"); });
+  event.currentTarget.classList.add("selected");
+
+  // Show/hide specify inputs
+  var specifyMap = {
+    "other-role": "specify-role",
+    "other-q4":   "specify-q4",
+    "other-q5":   "specify-q5"
+  };
+
+  // Hide all specify inputs for this key first
+  var allSpecify = {
+    "role": "specify-role",
+    "q4":   "specify-q4",
+    "q5":   "specify-q5"
+  };
+  if (allSpecify[key]) {
+    var hide = document.getElementById(allSpecify[key]);
+    if (hide) hide.classList.remove("visible");
+  }
+
+  // Show if "other" selected
+  if (specifyMap[val]) {
+    var sp = document.getElementById(specifyMap[val]);
+    if (sp) sp.classList.add("visible");
+  }
+
+  clearError("qb-q" + (key === "role" || key === "size" ? key : key.replace("q","")));
+}
+
+// ── SCALE SELECT ───────────────────────────────────────────────
+function selectScale(key, val) {
+  answers[key] = val;
+  var row = document.getElementById("scale-" + key);
+  if (!row) return;
+  row.querySelectorAll(".scale-opt").forEach(function(o,i) {
+    o.classList.toggle("selected", i+1 === val);
+  });
+  clearError("qb-" + key);
+}
+
+// ── CHECKBOX TOGGLE ────────────────────────────────────────────
+function toggleCheck(key, val, maxSelect) {
+  if (!checkboxes[key]) checkboxes[key] = {};
+  var group = document.getElementById("cg-" + key);
+  var opts = group.querySelectorAll(".check-opt");
+  var selected = Object.keys(checkboxes[key]).filter(function(k){ return checkboxes[key][k]; });
+
+  if (checkboxes[key][val]) {
+    checkboxes[key][val] = false;
+    event.currentTarget.classList.remove("selected");
+  } else {
+    if (maxSelect && selected.length >= maxSelect) return;
+    checkboxes[key][val] = true;
+    event.currentTarget.classList.add("selected");
+  }
+
+  // Show specify for q8/q16 other
+  var specMap = {"other-q8":"specify-q8","other-q9":"specify-q9","other-q16":"specify-q16"};
+  if (specMap["other-"+key]) {
+    var sp = document.getElementById(specMap["other-"+key]);
+    if (sp) sp.classList.toggle("visible", !!checkboxes[key]["other-"+key]);
+  }
+
+  clearError("qb-q" + key.replace("q",""));
+}
+
+// ── VALIDATION ─────────────────────────────────────────────────
+function clearError(blockId) {
+  var el = document.getElementById(blockId);
+  if (el) el.classList.remove("has-error");
+}
+
+function showError(blockId) {
+  var el = document.getElementById(blockId);
+  if (el) { el.classList.add("has-error"); el.scrollIntoView({behavior:"smooth",block:"center"}); }
+}
+
+function validatePage(page) {
+  if (page === 1) {
+    var name = document.getElementById("q-name").value.trim();
+    var email = document.getElementById("q-email").value.trim();
+    var org = document.getElementById("q-org").value.trim();
+    if (!name) { showError("qb-name"); return false; }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError("qb-email"); return false; }
+    if (!org) { showError("qb-org"); return false; }
+    if (!answers["role"]) { showError("qb-role"); return false; }
+    if (!answers["size"]) { showError("qb-size"); return false; }
+  }
+  if (page === 2) {
+    var checks = ["q1","q2","q3","q4","q5"];
+    for (var i=0; i<checks.length; i++) {
+      if (!answers[checks[i]]) { showError("qb-"+checks[i]); return false; }
+    }
+  }
+  if (page === 3) {
+    if (!answers["q6"]) { showError("qb-q6"); return false; }
+    if (!answers["q7"]) { showError("qb-q7"); return false; }
+    if (!Object.values(checkboxes["q8"]).some(Boolean)) { showError("qb-q8"); return false; }
+    if (!Object.values(checkboxes["q9"]).some(Boolean)) { showError("qb-q9"); return false; }
+  }
+  if (page === 4) {
+    if (!Object.values(checkboxes["q10"]).some(Boolean)) { showError("qb-q10"); return false; }
+    if (!answers["q11"]) { showError("qb-q11"); return false; }
+    if (!answers["q12"]) { showError("qb-q12"); return false; }
+  }
+  if (page === 5) {
+    if (!answers["q13"]) { showError("qb-q13"); return false; }
+    if (!answers["q14"]) { showError("qb-q14"); return false; }
+    if (!answers["q15"]) { showError("qb-q15"); return false; }
+    if (!Object.values(checkboxes["q16"]).some(Boolean)) { showError("qb-q16"); return false; }
+    if (!document.getElementById("q17").value.trim()) { showError("qb-q17"); return false; }
+  }
+  return true;
+}
+
+// ── NAVIGATION ─────────────────────────────────────────────────
+function goNext(fromPage) {
+  if (!validatePage(fromPage)) return;
+  showScreen(fromPage + 1);
+}
+
+function goBack(fromPage) {
+  showScreen(fromPage - 1);
+}
+
+function showScreen(n) {
+  document.querySelectorAll(".screen").forEach(function(s) { s.classList.remove("active"); });
+  var target = document.getElementById("screen-" + (n === 6 ? "ty" : n));
+  if (target) target.classList.add("active");
+  updateProgress(n);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function updateProgress(page) {
+  var labels = ["","Page 1 of 5","Page 2 of 5","Page 3 of 5","Page 4 of 5","Page 5 of 5","Complete"];
+  var pct = [0, 16, 32, 50, 68, 84, 100];
+  document.getElementById("progress-fill").style.width = pct[page] + "%";
+  document.getElementById("page-counter").textContent = labels[page] || "Complete";
+}
+
+// ── SUBMIT ─────────────────────────────────────────────────────
+function submitSurvey() {
+  if (!validatePage(5)) return;
+
+  // Label maps for human-readable values
+  var radioLabels = {
+    // Role
+    "c-suite": "C-suite executive", "vp-director": "VP or Director",
+    "manager": "Manager", "individual": "Individual contributor",
+    // Size
+    "1-49": "1–49", "50-199": "50–199", "200-999": "200–999",
+    "1000-4999": "1,000–4,999", "5000+": "5,000 or more",
+    // Q1
+    "not-considering": "Not considering", "exploring": "Exploring",
+    "evaluating": "Evaluating", "implemented": "Implemented", "not-sure": "Not sure",
+    // Q3
+    "not-started": "Not started yet", "less-6m": "Less than 6 months",
+    "6-12m": "6–12 months", "1-3y": "1–3 years", "3y+": "More than 3 years",
+    // Q4
+    "automate": "Automate manual tasks", "decision": "Improve decision making",
+    "personalize": "Personalize customer experiences", "productivity": "Enhance employee productivity",
+    // Q5
+    "cx": "Customer service / support", "sales": "Sales & Marketing",
+    "finance": "Finance / Accounting", "data": "Data Analytics & BI",
+    "it": "IT Operations", "hr": "HR Operations",
+    "cyber": "Cybersecurity & Risk Management",
+    // Q6
+    "very-low": "Very Low", "low": "Low", "moderate": "Moderate",
+    "high": "High", "critical": "Critical",
+    // Q7
+    "none": "None", "limited": "Limited", "significant": "Significant",
+    // Q8
+    "costs": "Reduced Costs", "decisions": "Faster Decision-Making",
+    "revenue": "Revenue Growth", "errors": "Reduced Errors & Risk",
+    "scaling": "Faster Business Scaling",
+    // Q9
+    "security": "Data Security & Privacy", "expertise": "Lack of AI Expertise",
+    "integration": "Integration Challenges", "roi": "Unclear ROI",
+    "data-quality": "Poor Data Quality", "compliance": "Compliance Requirements",
+    "resistance": "Resistance to Change", "exec-support": "Limited Executive Support",
+    // Q10
+    "exec": "Executive Leadership", "cross": "Cross-Functional Team",
+    "no-owner": "No Defined Owner",
+    // Q11
+    "build": "Build AI internally", "partner": "Partner with AI vendor",
+    "off-shelf": "Off-the-shelf AI tools", "hybrid": "Hybrid approach",
+    "not-yet": "Not yet determined",
+    // Q12
+    "no-effect": "No effect", "slight": "Slight increase",
+    "moderate-inc": "Moderate increase", "significant": "Significant increase",
+    // Q13
+    "privacy": "Data Privacy & Security", "inaccurate": "Inaccurate Outputs",
+    "regulatory": "Regulatory & Compliance", "workforce": "Workforce Disruption",
+    "vendor": "Vendor Dependence", "no-risk": "No Significant Risk",
+    // Q14
+    "not-at-all": "Not at all", "a-little": "A little",
+    "moderately": "Moderately", "highly": "Highly", "completely": "Completely",
+    // Q15
+    "less-6m": "Less than 6 months", "6-12m": "6–12 months",
+    "1-2y": "1–2 years", "2y+": "More than 2 years",
+    // Q16
+    "cost": "Cost Reduction", "customer": "Customer Satisfaction",
+    "ops": "Operational Efficiency", "risk": "Risk Reduction & Compliance"
+  };
+
+  function getLabel(val) {
+    return radioLabels[val] || val;
+  }
+
+  // Merge radio answer + optional written other into one cell
+  function mergeOther(key, otherId, otherKey) {
+    var val = answers[key] || "";
+    var otherEl = document.getElementById(otherId);
+    var otherVal = otherEl ? otherEl.value.trim() : "";
+    if (val === otherKey) {
+      return otherVal ? "Other: " + otherVal : "Other";
+    }
+    var label = getLabel(val);
+    if (otherVal) label += ", Other: " + otherVal;
+    return label;
+  }
+
+  // Merge checkbox answers + optional written other into one cell
+  function mergeCheckOther(key, otherId) {
+    var otherKey = "other-" + key;
+    var selected = Object.keys(checkboxes[key])
+      .filter(function(k){ return checkboxes[key][k] && k !== otherKey; })
+      .map(function(k){ return getLabel(k); });
+    var otherEl = document.getElementById(otherId);
+    var otherVal = otherEl ? otherEl.value.trim() : "";
+    var parts = selected.slice(); // copy array
+    if (checkboxes[key][otherKey]) {
+      parts.push(otherVal ? "Other: " + otherVal : "Other");
+    }
+    return parts.join(", ");
+  }
+
+  // Merge checkbox no-other version
+  function mergeCheck(key) {
+    return Object.keys(checkboxes[key])
+      .filter(function(k){ return checkboxes[key][k]; })
+      .map(function(k){ return getLabel(k); })
+      .join(", ");
+  }
+
+  var payload = {
+    timestamp:        new Date().toISOString(),
+    name:             document.getElementById("q-name").value.trim(),
+    email:            document.getElementById("q-email").value.trim(),
+    organization:     document.getElementById("q-org").value.trim(),
+    role:             mergeOther("role", "q-role-other", "other-role"),
+    org_size:         getLabel(answers["size"] || ""),
+    q1_ai_stage:      getLabel(answers["q1"] || ""),
+    q2_familiarity:   answers["q2"] || "",
+    q3_ai_duration:   getLabel(answers["q3"] || ""),
+    q4_ai_reason:     mergeOther("q4", "q4-other", "other-q4"),
+    q5_function:      mergeOther("q5", "q5-other", "other-q5"),
+    q6_importance:    getLabel(answers["q6"] || ""),
+    q7_investment:    getLabel(answers["q7"] || ""),
+    q8_outcomes:      mergeCheckOther("q8", "q8-other"),
+    q9_barriers:      mergeCheckOther("q9", "q9-other"),
+    q10_responsible:  mergeCheck("q10"),
+    q11_approach:     getLabel(answers["q11"] || ""),
+    q12_productivity: getLabel(answers["q12"] || ""),
+    q13_risk:         getLabel(answers["q13"] || ""),
+    q14_trust:        getLabel(answers["q14"] || ""),
+    q15_roi:          getLabel(answers["q15"] || ""),
+    q16_metrics:      mergeCheckOther("q16", "q16-other"),
+    q17_open:         document.getElementById("q17").value.trim()
+  };
+
+  sendToSheet(payload);
+  showScreen(6);
+}
+
+function sendToSheet(payload) {
+  if (!SHEET_URL || SHEET_URL.includes("YOUR_APPS")) return;
+  try {
+    var params = Object.keys(payload).map(function(k) {
+      return encodeURIComponent(k) + "=" + encodeURIComponent(String(payload[k]||""));
+    }).join("&");
+
+    // Method 1: fetch GET — most reliable cross-origin
+    if (typeof fetch !== "undefined") {
+      fetch(SHEET_URL + "?" + params, { method:"GET", mode:"no-cors" }).catch(function(){});
+    }
+
+    // Method 2: Image pixel — always bypasses CORS
+    var img = new Image();
+    img.src = SHEET_URL + "?" + params + "&_t=" + Date.now();
+
+    // Method 3: XHR GET fallback
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open("GET", SHEET_URL + "?" + params, true);
+      xhr.send();
+    } catch(e2) {}
+
+    // Method 4: Hidden form POST
+    try {
+      var iframe = document.getElementById("_submit_frame");
+      if (!iframe) {
+        iframe = document.createElement("iframe");
+        iframe.name = "_submit_frame";
+        iframe.id = "_submit_frame";
+        iframe.style.display = "none";
+        document.body.appendChild(iframe);
+      }
+      var form = document.createElement("form");
+      form.method = "POST";
+      form.action = SHEET_URL;
+      form.target = "_submit_frame";
+      form.style.display = "none";
+      Object.keys(payload).forEach(function(k) {
+        var inp = document.createElement("input");
+        inp.type = "hidden"; inp.name = k; inp.value = String(payload[k]||"");
+        form.appendChild(inp);
+      });
+      document.body.appendChild(form);
+      form.submit();
+      setTimeout(function(){ if(form.parentNode) form.parentNode.removeChild(form); }, 4000);
+    } catch(e3) {}
+
+  } catch(err) {}
+}
+
+function submitReportEmail() {
+  var email = document.getElementById("ty-email").value.trim();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    document.getElementById("ty-email").style.borderColor = "var(--red)";
+    return;
+  }
+  if (SHEET_URL && !SHEET_URL.includes("YOUR_APPS")) {
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", SHEET_URL + "?report_email=" + encodeURIComponent(email) + "&type=report_request", true);
+    xhr.send();
+  }
+  document.getElementById("ty-confirm").style.display = "block";
+  document.getElementById("ty-email").disabled = true;
+}
+
+// Expose globally
+window.selectRadio = selectRadio;
+window.selectScale = selectScale;
+window.toggleCheck = toggleCheck;
+window.goNext = goNext;
+window.goBack = goBack;
+window.submitSurvey = submitSurvey;
+window.submitReportEmail = submitReportEmail;
+</script>
+</body>
+</html>
